@@ -14,6 +14,20 @@ class UserInfoHomeScreen extends StatefulWidget {
 }
 
 class _UserInfoHomeScreenState extends State<UserInfoHomeScreen> {
+  late final PageController _pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(viewportFraction: 0.9);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -38,8 +52,9 @@ class _UserInfoHomeScreenState extends State<UserInfoHomeScreen> {
                           UserPageChangedEvent(index),
                         );
                       },
+                      
 
-                      controller: PageController(viewportFraction: 0.9),
+                      controller: _pageController,
 
                       scrollDirection: Axis.horizontal,
                       itemCount: state.userInfoModel.length,

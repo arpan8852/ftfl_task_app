@@ -31,15 +31,13 @@ class UserInfoHomeBloc extends Bloc<UserInfoHomeEvent, UserInfoHomeState> {
     UserPageChangedEvent event,
     Emitter<UserInfoHomeState> emit,
   ) {
-    final currentState = state;
+    final currentState = state as UserInfoSuccessState;
 
-    if (currentState is UserInfoSuccessState) {
-      emit(
-        UserInfoSuccessState(
-          userInfoModel: currentState.userInfoModel,
-          currentIndex: event.index,
-        ),
-      );
-    }
+    emit(
+      UserInfoSuccessState(
+        userInfoModel: currentState.userInfoModel,
+        currentIndex: event.index,
+      ),
+    );
   }
 }
