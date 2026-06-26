@@ -9,6 +9,7 @@ class UserInfoHomeBloc extends Bloc<UserInfoHomeEvent, UserInfoHomeState> {
 
   UserInfoHomeBloc({required this.repository}) : super(UserInfoInitialState()) {
     on<UserInfoFetchEvent>(_userInfoFetchEvent);
+    on<UserPageChangedEvent>(_userPageChangedEvent);
   }
 
   Future<void> _userInfoFetchEvent(
@@ -23,6 +24,22 @@ class UserInfoHomeBloc extends Bloc<UserInfoHomeEvent, UserInfoHomeState> {
       emit(UserInfoSuccessState(userInfoModel: usersInfo));
     } catch (e) {
       emit(UserInfoErrorState(errorMessage: e.toString()));
+    }
+  }
+
+  void _userPageChangedEvent(
+    UserPageChangedEvent event,
+    Emitter<UserInfoHomeState> emit,
+  ) {
+    final currentState = state;
+
+    if (currentState is UserInfoSuccessState) {
+      emit(
+        UserInfoSuccessState(
+          userInfoModel: currentState.userInfoModel,
+          currentIndex: event.index,
+        ),
+      );
     }
   }
 }

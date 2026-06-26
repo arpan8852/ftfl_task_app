@@ -12,8 +12,9 @@ class UserInfoLoadingState extends UserInfoHomeState {}
 
 class UserInfoSuccessState extends UserInfoHomeState {
   final List<UserInfoModel> userInfoModel;
+   final int currentIndex;
 
-  UserInfoSuccessState({required this.userInfoModel});
+  UserInfoSuccessState({required this.userInfoModel,  this.currentIndex = 0,});
   @override
   List<Object?> get props => [userInfoModel];
 }

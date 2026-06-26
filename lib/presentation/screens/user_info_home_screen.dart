@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ftfl_task_app/presentation/bloc/userinfohome/user_info_home_bloc.dart';
+import 'package:ftfl_task_app/presentation/bloc/userinfohome/user_info_home_event.dart';
 import 'package:ftfl_task_app/presentation/bloc/userinfohome/user_info_home_state.dart';
 import 'package:ftfl_task_app/presentation/widgets/custom_basic_detail_card.dart';
 import 'package:ftfl_task_app/presentation/widgets/custom_usercard.dart';
@@ -32,6 +33,12 @@ class _UserInfoHomeScreenState extends State<UserInfoHomeScreen> {
                   child: SizedBox(
                     height: MediaQuery.of(context).size.height * .8,
                     child: PageView.builder(
+                      onPageChanged: (index) {
+                        context.read<UserInfoHomeBloc>().add(
+                          UserPageChangedEvent(index),
+                        );
+                      },
+
                       controller: PageController(viewportFraction: 0.9),
 
                       scrollDirection: Axis.horizontal,
@@ -88,7 +95,9 @@ class _UserInfoHomeScreenState extends State<UserInfoHomeScreen> {
 
                     const SizedBox(height: 16),
 
-                    CustomBasicDetailCard(user: state.userInfoModel[0]),
+                    CustomBasicDetailCard(
+                      user: state.userInfoModel[state.currentIndex],
+                    ),
 
                     const SizedBox(height: 100),
                   ]),
